@@ -123,7 +123,24 @@
     const row = document.getElementById('contacts-row');
     row.innerHTML = '';
 
-    (contacts || currentContacts).forEach((contact) => {
+    const list = contacts || currentContacts;
+    if (!Array.isArray(list) || list.length === 0) {
+      const emptyBtn = document.createElement('button');
+      emptyBtn.type = 'button';
+      emptyBtn.className = 'contacts-empty-card';
+      emptyBtn.innerHTML = `
+        <span class="empty-state-title">No contacts yet</span>
+        <span class="empty-state-sub">Add in Settings</span>
+      `;
+      emptyBtn.addEventListener('click', () => {
+        const settingsBtn = document.getElementById('btn-settings');
+        if (settingsBtn) settingsBtn.click();
+      });
+      row.appendChild(emptyBtn);
+      return;
+    }
+
+    list.forEach((contact) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'contact-tile';
@@ -186,6 +203,14 @@
       } catch (err) {
         console.warn('[FlexPanel UI] Using fallback Quick Share items:', err);
       }
+    }
+
+    if (items.length === 0) {
+      const emptyEl = document.createElement('div');
+      emptyEl.className = 'qs-empty-state';
+      emptyEl.textContent = 'Drop files or press + to share';
+      list.appendChild(emptyEl);
+      return;
     }
 
     items.forEach((item) => {

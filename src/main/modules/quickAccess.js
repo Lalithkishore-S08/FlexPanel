@@ -4,20 +4,17 @@ const { app, dialog, shell } = require('electron');
 
 const DEFAULT_DATA = {
   tiles: [
-    { id: 'qa-1', label: 'VS Code', icon: 'VS', kind: 'app', target: '', empty: false },
-    { id: 'qa-2', label: 'Projects', icon: 'DIR', kind: 'folder', target: '', empty: false },
-    { id: 'qa-3', label: 'Notes.txt', icon: 'TXT', kind: 'file', target: '', empty: false },
-    { id: 'qa-4', label: 'Browser', icon: 'WEB', kind: 'app', target: '', empty: false },
-    { id: 'qa-5', label: 'GitHub', icon: 'GH', kind: 'url', target: '', empty: false },
-    { id: 'qa-6', label: 'Image.png', icon: 'IMG', kind: 'file', target: '', empty: false },
-    { id: 'qa-7', label: 'Downloads', icon: 'DIR', kind: 'folder', target: '', empty: false },
-    { id: 'qa-8', label: 'Terminal', icon: '>_', kind: 'app', target: '', empty: false },
-    { id: 'qa-9', label: 'Report.pdf', icon: 'PDF', kind: 'file', target: '', empty: false }
+    { id: 'qa-1', label: '', icon: '+', kind: 'empty', target: '', empty: true },
+    { id: 'qa-2', label: '', icon: '+', kind: 'empty', target: '', empty: true },
+    { id: 'qa-3', label: '', icon: '+', kind: 'empty', target: '', empty: true },
+    { id: 'qa-4', label: '', icon: '+', kind: 'empty', target: '', empty: true },
+    { id: 'qa-5', label: '', icon: '+', kind: 'empty', target: '', empty: true },
+    { id: 'qa-6', label: '', icon: '+', kind: 'empty', target: '', empty: true },
+    { id: 'qa-7', label: '', icon: '+', kind: 'empty', target: '', empty: true },
+    { id: 'qa-8', label: '', icon: '+', kind: 'empty', target: '', empty: true },
+    { id: 'qa-9', label: '', icon: '+', kind: 'empty', target: '', empty: true }
   ],
-  contacts: [
-    { id: 'c-1', name: 'Aaryan', initials: 'A', phone: '+910000000001' },
-    { id: 'c-2', name: 'Mom', initials: 'M', phone: '+910000000002' }
-  ]
+  contacts: []
 };
 
 let storagePath = null;

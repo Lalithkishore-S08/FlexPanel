@@ -1746,6 +1746,51 @@ label.settings-row:hover {
   text-shadow: var(--liquid-text-shadow);
 }
 
+/* Clean Empty States */
+.contacts-empty-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 14px 10px;
+  border-radius: var(--radius-card);
+  background: var(--card-glass-bg);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  color: var(--text-secondary);
+  text-align: center;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.contacts-empty-card:hover {
+  background: var(--card-glass-hover);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.empty-state-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-shadow: var(--liquid-text-shadow);
+}
+
+.empty-state-sub {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  text-shadow: var(--liquid-text-shadow);
+}
+
+.qs-empty-state {
+  margin: auto 0;
+  padding: 18px 8px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-shadow: var(--liquid-text-shadow);
+}
+
 /* iOS-Style Pill Toggle Switch */
 .ios-switch {
   position: relative;

@@ -5,12 +5,7 @@ const { app, clipboard, dialog, nativeImage, shell } = require('electron');
 const MAX_ITEMS = 10;
 const POLL_INTERVAL_MS = 750;
 
-const DEFAULT_ITEMS = [
-  { id: 'qs-1', kind: 'file', name: 'Image.png', size: '2.4 MB', ext: 'PNG', type: 'PNG', pinned: false, createdAt: 4 },
-  { id: 'qs-2', kind: 'file', name: 'Report.pdf', size: '1.8 MB', ext: 'PDF', type: 'PDF', pinned: true, createdAt: 3 },
-  { id: 'qs-3', kind: 'file', name: 'Notes.txt', size: '12 KB', ext: 'TXT', type: 'TXT', pinned: false, createdAt: 2 },
-  { id: 'qs-4', kind: 'file', name: 'Diagram.png', size: '1.1 MB', ext: 'PNG', type: 'PNG', pinned: false, createdAt: 1 }
-];
+const DEFAULT_ITEMS = [];
 
 let items = [];
 let storagePath = null;
