@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: file:; media-src 'self' file:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="stylesheet" href="./styles/theme.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+  </head>
+  <body>
+    <div class="panel-shell panel-shell--collapsed" role="application" aria-label="FlexPanel">
+      <div id="panel-bg-layer" class="panel-bg-layer" aria-hidden="true"></div>
+      <div id="panel-bg-overlay" class="panel-bg-overlay" aria-hidden="true" hidden></div>
+
+      <!-- Full-Width Header -->
+      <header class="panel-header">
+        <div class="brand-group">
+          <img class="brand-logo" src="./assets/logo.png" alt="FlexPanel logo" />
+          <span class="brand-title"><strong class="brand-flex">Flex</strong><span class="brand-panel">Panel</span></span>
+        </div>
+        <div class="header-actions">
+          <button
+            id="btn-stay-open"
+            class="icon-btn"
+            type="button"
+            title="Stay Open (Lock Panel)"
+            aria-label="Stay Open"
+            aria-pressed="false"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 17v5" />
+              <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+            </svg>
+          </button>
+          <button
+            id="btn-minimize"
+            class="icon-btn"
+            type="button"
+            title="Minimize to edge"
+            aria-label="Minimize to edge"
+          >
+            <span aria-hidden="true">&#8212;</span>
+          </button>
+          <button
+            id="btn-settings"
+            class="icon-btn"
+            type="button"
+            title="Settings"
+            aria-label="Settings"
+          >
+            <span aria-hidden="true">&#9881;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main 3-Column Body -->
+      <main id="main-view" class="panel-body">
+        <!-- Columns 1–2: Quick Access + Contacts (scrollable) & Fixed Tools Footer -->
+        <section class="left-pane" aria-label="Quick Access and Tools">
+          <div class="left-scroll">
+            <div class="section-heading">
+              <span>Quick Access</span>
+            </div>
+
+            <div id="quick-access-grid" class="quick-access-grid" role="list"></div>
+
+            <div id="contacts-row" class="contacts-row" aria-label="Contacts"></div>
+
+            <!-- Now Playing Media Controller (3-Row Liquid Glass Layout) -->
+            <section id="media-widget" class="media-card media-card--idle" aria-label="Now Playing">
+              <!-- Row 1: Album Art + Title / Artist -->
+              <div class="media-header-row">
+                <div class="media-art" aria-hidden="true">&#9835;</div>
+                <div class="media-info">
+                  <div id="media-title" class="media-title">No media playing</div>
+                  <div id="media-subtitle" class="media-subtitle">Windows Media Controls</div>
+                </div>
+              </div>
+
+              <!-- Row 2: Scrubber + Timestamps Below -->
+              <div id="media-seek-row" class="media-seek-row media-seek-row--disabled">
+                <input
+                  id="media-seek"
+                  class="media-seek-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="Seek playback position"
+                  disabled
+                />
+                <div class="media-time-row">
+                  <span id="media-time-current" class="media-time">0:00</span>
+                  <span id="media-time-total" class="media-time">0:00</span>
+                </div>
+              </div>
+
+              <!-- Row 3: Centered Playback Controls -->
+              <div class="media-controls">
+                <button
+                  id="media-prev"
+                  class="media-btn"
+                  type="button"
+                  title="Previous"
+                  aria-label="Previous track"
+                  disabled
+                >
+                  &#9198;
+                </button>
+                <button
+                  id="media-play-pause"
+                  class="media-btn media-btn--primary"
+                  type="button"
+                  title="Play / Pause"
+                  aria-label="Play or pause"
+                  disabled
+                >
+                  &#9654;
+                </button>
+                <button
+                  id="media-next"
+                  class="media-btn"
+                  type="button"
+                  title="Next"
+                  aria-label="Next track"
+                  disabled
+                >
+                  &#9197;
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Fixed Bottom Footer (Does NOT Scroll) -->
+          <footer class="tools-footer" aria-label="Tools">
+            <div class="section-heading section-heading--compact">
+              <span>Tools</span>
+            </div>
+
+            <div class="tools-grid">
+              <button id="tool-timer" class="tool-card" type="button" data-tool="timer">
+                <span class="tool-title">Timer</span>
+                <span class="tool-meta">00:00:00</span>
+              </button>
+
+              <button id="tool-todos" class="tool-card" type="button" data-tool="todos">
+                <span class="tool-title">To-do List</span>
+                <span class="tool-meta">0 tasks</span>
+              </button>
+
+              <button id="tool-workspace" class="tool-card" type="button" data-tool="workspace">
+                <span class="tool-title">Workspace Launcher</span>
+                <span class="tool-meta">Presets</span>
+              </button>
+
+              <button id="tool-vault" class="tool-card" type="button" data-tool="vault">
+                <span class="tool-title">Password Vault</span>
+                <span class="tool-meta">KeePass .kdbx</span>
+              </button>
+
+              <button
+                id="tool-localmesh"
+                class="tool-card tool-card--wide"
+                type="button"
+                data-tool="localMesh"
+              >
+                <span class="tool-title">LocalMesh</span>
+                <span class="tool-meta">LAN Transfer &bull; Offline</span>
+              </button>
+            </div>
+          </footer>
+        </section>
+
+        <!-- Column 3: Quick Share Shelf (Independently Scrollable) -->
+        <aside class="right-pane" aria-label="Quick Share">
+          <div class="shelf-header">
+            <span class="shelf-title">Quick Share</span>
+            <button
+              id="btn-quickshare-add"
+              class="icon-btn icon-btn--small"
+              type="button"
+              title="Add item (placeholder)"
+              aria-label="Add Quick Share item"
+            >
+              +
+            </button>
+          </div>
+
+          <div id="quick-share-list" class="quick-share-list" role="list"></div>
+
+          <div id="quick-share-dropzone" class="drop-zone" role="button" tabindex="0">
+            <span class="drop-zone-icon" aria-hidden="true">&#8682;</span>
+            <span class="drop-zone-text">Drop files here</span>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Settings View (Mobile-Style Grouped List + Sub-Pages) -->
+      <section id="settings-view" class="settings-view" aria-label="Settings" hidden>
+        <div class="settings-header-bar">
+          <button id="btn-settings-back" class="settings-pill-back" type="button">
+            <span aria-hidden="true">&#8592;</span>
+            <span id="settings-back-label">Back</span>
+          </button>
+          <span id="settings-page-title" class="settings-page-title">Settings</span>
+          <span class="settings-header-spacer" aria-hidden="true"></span>
+        </div>
+
+        <!-- Root Grouped Settings List -->
+        <div id="settings-root-page" class="settings-page settings-page--active">
+          <div class="settings-group">
+            <div class="settings-group-label">Personalization</div>
+            <div class="settings-group-card">
+              <button class="settings-row" type="button" data-settings-nav="qa">
+                <span class="settings-row-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.8" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.8" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.8" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.8" />
+                  </svg>
+                </span>
+                <span class="settings-row-text">
+                  <span class="settings-row-title">Quick Access</span>
+                  <span class="settings-row-subtitle">9 shortcut slots</span>
+                </span>
+                <span class="settings-row-chevron" aria-hidden="true">&#8250;</span>
+              </button>
+
+              <button class="settings-row" type="button" data-settings-nav="contacts">
+                <span class="settings-row-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                    <circle cx="9.5" cy="10.5" r="2.2" />
+                    <path d="M6.5 16.5a3.5 3.5 0 0 1 6 0" />
+                    <line x1="15" y1="9" x2="18.5" y2="9" />
+                    <line x1="15" y1="13" x2="18.5" y2="13" />
+                  </svg>
+                </span>
+                <span class="settings-row-text">
+                  <span class="settings-row-title">Contacts</span>
+                  <span class="settings-row-subtitle">WhatsApp deep links</span>
+                </span>
+                <span class="settings-row-chevron" aria-hidden="true">&#8250;</span>
+              </button>
+
+              <button class="settings-row" type="button" data-settings-nav="appearance">
+                <span class="settings-row-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 10.9C21 6.5 17 3 12 3Z" />
+                    <circle cx="7.5" cy="10.5" r="1" fill="currentColor" />
+                    <circle cx="11" cy="7.5" r="1" fill="currentColor" />
+                    <circle cx="15.5" cy="8.5" r="1" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="settings-row-text">
+                  <span class="settings-row-title">Appearance</span>
+                  <span class="settings-row-subtitle">Background, opacity &amp; blur</span>
+                </span>
+                <span class="settings-row-chevron" aria-hidden="true">&#8250;</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-label">System &amp; Behavior</div>
+            <div class="settings-group-card">
+              <button class="settings-row" type="button" data-settings-nav="hotkey">
+                <span class="settings-row-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="5.5" width="19" height="13" rx="2.5" />
+                    <line x1="6.5" y1="9.5" x2="6.5" y2="9.5" />
+                    <line x1="10.2" y1="9.5" x2="10.2" y2="9.5" />
+                    <line x1="13.8" y1="9.5" x2="13.8" y2="9.5" />
+                    <line x1="17.5" y1="9.5" x2="17.5" y2="9.5" />
+                    <line x1="7.5" y1="14" x2="16.5" y2="14" />
+                  </svg>
+                </span>
+                <span class="settings-row-text">
+                  <span class="settings-row-title">Toggle Hotkey</span>
+                  <span id="settings-hotkey-subtitle" class="settings-row-subtitle">Ctrl + Shift + F</span>
+                </span>
+                <span class="settings-row-chevron" aria-hidden="true">&#8250;</span>
+              </button>
+
+              <label class="settings-row settings-row--toggle" for="toggle-open-at-login">
+                <span class="settings-row-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2c3.5 2.5 5 6.5 5 10l-2 3H9l-2-3c0-3.5 1.5-7.5 5-10Z" />
+                    <path d="M9 15l-2 3 3-1" />
+                    <path d="M15 15l2 3-3-1" />
+                    <circle cx="12" cy="9" r="1.4" />
+                  </svg>
+                </span>
+                <span class="settings-row-text">
+                  <span class="settings-row-title">Start with Windows</span>
+                  <span class="settings-row-subtitle">Launch on system startup</span>
+                </span>
+                <span class="ios-switch">
+                  <input id="toggle-open-at-login" class="ios-switch-input" type="checkbox" />
+                  <span class="ios-switch-track" aria-hidden="true">
+                    <span class="ios-switch-thumb"></span>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-label">About</div>
+            <div class="settings-group-card">
+              <div class="settings-row settings-row--static">
+                <span class="settings-row-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <line x1="12" y1="11" x2="12" y2="16" />
+                    <circle cx="12" cy="8" r="0.7" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="settings-row-text">
+                  <span class="settings-row-title">FlexPanel</span>
+                  <span class="settings-row-subtitle">Version 1.0</span>
+                </span>
+                <span class="settings-row-value">v1.0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-footer-note">FlexPanel v1.0 &bull; Running in background</div>
+        </div>
+
+        <!-- Quick Access Slots Sub-Page -->
+        <div id="settings-tab-qa" class="settings-page settings-tab-pane" hidden>
+          <div id="qa-slots-mini-grid" class="qa-mini-grid" role="list" aria-label="Quick Access Slots"></div>
+
+          <form id="qa-slot-editor" class="contact-form">
+            <div class="qa-editor-header">
+              <div id="qa-slot-heading" class="contact-form-heading">Slot 1</div>
+              <span class="qa-drop-hint">or drop file/folder here</span>
+            </div>
+
+            <div class="qa-assign-row" aria-label="Assign target">
+              <span class="form-label">Assign:</span>
+              <div class="qa-assign-btns">
+                <button id="btn-qa-pick-app" class="settings-add-btn" type="button">App</button>
+                <button id="btn-qa-pick-file" class="settings-add-btn" type="button">File / Doc</button>
+                <button id="btn-qa-pick-folder" class="settings-add-btn" type="button">Folder</button>
+                <button id="btn-qa-pick-url" class="settings-add-btn" type="button">URL</button>
+              </div>
+            </div>
+
+            <div id="qa-app-picker" class="qa-app-picker" hidden>
+              <div class="qa-app-picker-bar">
+                <input id="qa-app-search" class="form-input" type="search" placeholder="Search Start Menu apps..." />
+                <button id="btn-qa-browse-exe" class="settings-add-btn" type="button">Browse .exe...</button>
+              </div>
+              <div id="qa-app-list" class="qa-app-list" role="list"></div>
+            </div>
+
+            <label id="qa-url-row" class="form-field" hidden>
+              <span class="form-label">Website URL</span>
+              <input id="qa-url-input" class="form-input" type="url" placeholder="https://example.com" />
+            </label>
+
+            <div class="qa-meta-row">
+              <label class="form-field qa-field-label">
+                <span class="form-label">Label</span>
+                <input id="qa-label-input" class="form-input" type="text" placeholder="e.g. VS Code" maxlength="32" required />
+              </label>
+              <label class="form-field qa-field-badge">
+                <span class="form-label">Badge</span>
+                <input id="qa-badge-input" class="form-input" type="text" placeholder="APP" maxlength="4" />
+              </label>
+            </div>
+
+            <div class="contact-form-actions">
+              <button id="btn-qa-save" class="btn-primary" type="submit">Save</button>
+              <button id="btn-qa-clear" class="btn-danger" type="button">Clear Slot</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- WhatsApp Contacts Sub-Page -->
+        <div id="settings-tab-contacts" class="settings-page settings-tab-pane" hidden>
+          <div class="ws-items-header">
+            <span class="contact-form-heading">WhatsApp Contacts</span>
+            <button id="btn-add-contact" class="settings-add-btn" type="button">+ Add Contact</button>
+          </div>
+
+          <div id="settings-contacts-list" class="settings-contacts-list" role="list"></div>
+
+          <form id="contact-form" class="contact-form">
+            <div class="contact-form-heading" id="contact-form-heading">Add Contact</div>
+            <label class="form-field">
+              <span class="form-label">Name</span>
+              <input
+                id="contact-name-input"
+                class="form-input"
+                type="text"
+                placeholder="e.g. Aaryan"
+                maxlength="40"
+                required
+              />
+            </label>
+            <label class="form-field">
+              <span class="form-label">Phone Number (with country code)</span>
+              <input
+                id="contact-phone-input"
+                class="form-input"
+                type="tel"
+                placeholder="e.g. +91 98765 43210"
+                maxlength="28"
+                required
+              />
+            </label>
+            <label class="form-field">
+              <span class="form-label">Initials (optional)</span>
+              <input
+                id="contact-initials-input"
+                class="form-input"
+                type="text"
+                placeholder="Auto from name"
+                maxlength="2"
+              />
+            </label>
+            <div class="contact-form-actions">
+              <button id="btn-contact-save" class="btn-primary" type="submit">Save</button>
+              <button id="btn-contact-delete" class="btn-danger" type="button" hidden>Delete</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Appearance Sub-Page -->
+        <div id="settings-tab-appearance" class="settings-page settings-tab-pane" hidden>
+          <div class="contact-form">
+            <div class="contact-form-heading">Custom Background</div>
+
+            <div class="bg-mode-row" role="group" aria-label="Background mode">
+              <button id="btn-bg-mode-default" class="mode-pill mode-pill--active" type="button">Default Dark Glass</button>
+              <button id="btn-bg-mode-custom" class="mode-pill" type="button">Custom Image / Video</button>
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">Media File (.png, .jpg, .webp, .gif, .mp4, .webm)</span>
+              <div class="vault-file-row">
+                <span id="bg-current-file" class="vault-file-path">Default Dark Glass</span>
+                <button id="btn-bg-pick" class="settings-add-btn" type="button">Select File</button>
+              </div>
+            </div>
+
+            <label class="form-field">
+              <div class="bg-slider-header">
+                <span class="form-label">Opacity</span>
+                <span id="bg-opacity-value" class="bg-slider-value">85%</span>
+              </div>
+              <input id="bg-opacity-slider" class="media-seek-slider" type="range" min="0" max="100" value="85" />
+            </label>
+
+            <label class="form-field">
+              <div class="bg-slider-header">
+                <span class="form-label">Blur</span>
+                <span id="bg-blur-value" class="bg-slider-value">12px</span>
+              </div>
+              <input id="bg-blur-slider" class="media-seek-slider" type="range" min="0" max="40" value="12" />
+            </label>
+
+            <div class="contact-form-actions">
+              <button id="btn-bg-reset" class="btn-danger" type="button">Reset to Default</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggle Hotkey Sub-Page -->
+        <div id="settings-tab-hotkey" class="settings-page settings-tab-pane" hidden>
+          <div class="contact-form">
+            <div class="contact-form-heading">Global Toggle Hotkey</div>
+            <p class="settings-helper-copy">Press this shortcut anywhere in Windows to open or hide FlexPanel.</p>
+
+            <div class="form-field">
+              <span class="form-label">Current Shortcut</span>
+              <div class="vault-file-row">
+                <span id="hotkey-display" class="vault-file-path">Ctrl + Shift + F</span>
+              </div>
+            </div>
+
+            <div class="contact-form-actions">
+              <button id="btn-hotkey-change" class="btn-primary" type="button">Change</button>
+              <button id="btn-hotkey-disable" class="btn-danger" type="button">Disable</button>
+            </div>
+            <div id="hotkey-error" class="vault-error" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timer Sub-View -->
+      <section id="timer-view" class="settings-view" aria-label="Timer" hidden>
+        <div class="settings-topbar">
+          <button class="settings-back-btn" type="button" data-subview-back>
+            <span aria-hidden="true">&#8592;</span>
+            <span>Back</span>
+          </button>
+          <span class="settings-title">Timer</span>
+          <div class="mode-pills" role="group" aria-label="Timer mode">
+            <button id="timer-mode-countdown" class="mode-pill mode-pill--active" type="button">Countdown</button>
+            <button id="timer-mode-stopwatch" class="mode-pill" type="button">Stopwatch</button>
+          </div>
+        </div>
+
+        <div class="timer-display-card">
+          <div id="timer-readout" class="timer-readout">00:00:00</div>
+          <div id="timer-countdown-inputs" class="timer-inputs">
+            <label class="timer-input-group">
+              <span class="form-label">Min</span>
+              <input id="timer-min-input" class="form-input timer-num-input" type="number" min="0" max="999" value="5" />
+            </label>
+            <label class="timer-input-group">
+              <span class="form-label">Sec</span>
+              <input id="timer-sec-input" class="form-input timer-num-input" type="number" min="0" max="59" value="0" />
+            </label>
+          </div>
+          <div class="contact-form-actions">
+            <button id="btn-timer-start" class="btn-primary" type="button">Start</button>
+            <button id="btn-timer-reset" class="settings-add-btn" type="button">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- To-do List Sub-View -->
+      <section id="todos-view" class="settings-view" aria-label="To-do List" hidden>
+        <div class="settings-topbar">
+          <button class="settings-back-btn" type="button" data-subview-back>
+            <span aria-hidden="true">&#8592;</span>
+            <span>Back</span>
+          </button>
+          <span class="settings-title">To-do List</span>
+          <span id="todos-summary" class="subview-badge">0 tasks</span>
+        </div>
+
+        <form id="todo-add-form" class="todo-add-form">
+          <input id="todo-text-input" class="form-input" type="text" placeholder="Add a new task..." maxlength="160" required />
+          <button class="btn-primary todo-add-btn" type="submit">Add</button>
+        </form>
+
+        <div id="todos-list" class="settings-contacts-list" role="list"></div>
+      </section>
+
+      <!-- Workspace Launcher Sub-View -->
+      <section id="workspace-view" class="settings-view" aria-label="Workspace Launcher" hidden>
+        <div class="settings-topbar">
+          <button class="settings-back-btn" type="button" data-subview-back>
+            <span aria-hidden="true">&#8592;</span>
+            <span>Back</span>
+          </button>
+          <span class="settings-title">Workspaces</span>
+          <button id="btn-new-workspace" class="settings-add-btn" type="button">+ New</button>
+        </div>
+
+        <div id="workspaces-list" class="settings-contacts-list" role="list"></div>
+
+        <form id="workspace-form" class="contact-form">
+          <div id="workspace-form-heading" class="contact-form-heading">New Workspace</div>
+          <label class="form-field">
+            <span class="form-label">Preset Name</span>
+            <input id="ws-name-input" class="form-input" type="text" placeholder="e.g. Dev Setup" maxlength="50" required />
+          </label>
+          <div class="form-field">
+            <div class="ws-items-header">
+              <span class="form-label">Targets (App, Folder, or URL)</span>
+              <button id="btn-ws-add-item" class="settings-add-btn" type="button">+ Target</button>
+            </div>
+            <div id="ws-items-editor" class="ws-items-editor"></div>
+          </div>
+          <div class="contact-form-actions">
+            <button id="btn-ws-save" class="btn-primary" type="submit">Save Preset</button>
+            <button id="btn-ws-delete" class="btn-danger" type="button" hidden>Delete</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Password Vault Sub-View -->
+      <section id="vault-view" class="settings-view" aria-label="Password Vault" hidden>
+        <div class="settings-topbar">
+          <button class="settings-back-btn" type="button" data-subview-back>
+            <span aria-hidden="true">&#8592;</span>
+            <span>Back</span>
+          </button>
+          <span class="settings-title">Password Vault</span>
+          <button id="btn-vault-lock" class="settings-add-btn" type="button" hidden>Lock</button>
+        </div>
+
+        <!-- Locked State -->
+        <form id="vault-locked-pane" class="contact-form">
+          <div class="contact-form-heading">Unlock KeePass (.kdbx)</div>
+          <div class="form-field">
+            <span class="form-label">Database File</span>
+            <div class="vault-file-row">
+              <span id="vault-file-path" class="vault-file-path">No file selected</span>
+              <button id="btn-vault-pick" class="settings-add-btn" type="button">Browse</button>
+            </div>
+          </div>
+          <label class="form-field">
+            <span class="form-label">Master Password</span>
+            <input id="vault-password-input" class="form-input" type="password" placeholder="Enter master password" autocomplete="off" required />
+          </label>
+          <div id="vault-error" class="vault-error" hidden></div>
+          <button id="btn-vault-unlock" class="btn-primary" type="submit">Unlock Vault</button>
+        </form>
+
+        <!-- Unlocked State -->
+        <div id="vault-unlocked-pane" class="vault-unlocked-pane" hidden>
+          <input id="vault-search-input" class="form-input" type="search" placeholder="Search entries by title, user, URL..." />
+          <div id="vault-entries-list" class="settings-contacts-list" role="list"></div>
+        </div>
+      </section>
+
+      <!-- Subtle Toast / Status Message -->
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <script src="./js/state.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/toolsViews.js"></script>
+
+    <!-- Hidden SVG refraction filter for true Liquid Glass backdrop -->
+    <svg class="liquid-svg-defs" aria-hidden="true">
+      <defs>
+        <filter id="liquid-refract" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+  </body>
+</html>

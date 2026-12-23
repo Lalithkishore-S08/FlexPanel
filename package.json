@@ -1,0 +1,47 @@
+{
+  "name": "flexpanel",
+  "version": "0.1.0",
+  "description": "FlexPanel v1 — Compact Windows right-edge desktop interaction panel",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "author": "",
+  "license": "ISC",
+  "build": {
+    "appId": "com.flexpanel.app",
+    "productName": "FlexPanel",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "kdbxweb": "^2.1.1"
+  }
+}

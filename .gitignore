@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+
+# Local user data & secrets
+settings.json
+quick-access.json
+quick-share.json
+tools.json
+vault-config.json
+*.kdbx
+*.tmp
+.env
+.env.*
+
+# Logs & OS files
+*.log
+npm-debug.log*
+Thumbs.db
+Desktop.ini
+.DS_Store

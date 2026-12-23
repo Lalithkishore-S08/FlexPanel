@@ -1,0 +1,80 @@
+:root {
+  --bg-glass-base: #0d1117;
+  --bg-glass-elevated: #12171f;
+  --bg-glass-card: #161b22;
+  --bg-glass-card-hover: #1e2530;
+  --bg-glass-footer: #0b0f14;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-highlight: rgba(255, 255, 255, 0.16);
+
+  --card-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.06) 100%);
+  --card-glass-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.1) 100%);
+  --card-glass-border: rgba(255, 255, 255, 0.28);
+  --card-glass-border-top: rgba(255, 255, 255, 0.55);
+  --card-glass-border-left: rgba(255, 255, 255, 0.42);
+  --card-glass-border-bottom: rgba(255, 255, 255, 0.32);
+  --card-glass-border-hover: rgba(255, 255, 255, 0.4);
+  --card-glass-border-top-hover: rgba(255, 255, 255, 0.72);
+  --card-glass-border-left-hover: rgba(255, 255, 255, 0.54);
+  --card-glass-shadow:
+    inset 1px 1px 0px rgba(255, 255, 255, 0.45),
+    inset -1px -1px 0px rgba(255, 255, 255, 0.22),
+    inset 0 0 12px rgba(255, 255, 255, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.32);
+  --liquid-filter: url(#liquid-refract) blur(3px) saturate(180%) brightness(1.08);
+  --liquid-text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.58);
+
+  --accent-blue: #5ea1ff;
+  --accent-green: #25d366;
+  --accent-red: #e05252;
+  --accent-amber: #e2a93b;
+
+  --scrollbar-thumb: rgba(160, 186, 220, 0.36);
+  --scrollbar-track: rgba(12, 18, 28, 0.35);
+
+  --radius-panel: 18px;
+  --radius-card: 18px;
+  --radius-sm: 16px;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}

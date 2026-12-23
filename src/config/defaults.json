@@ -1,0 +1,19 @@
+{
+  "panel": {
+    "width": 420,
+    "edge": "right",
+    "alwaysOnTop": true,
+    "startMinimized": false
+  },
+  "appearance": {
+    "theme": "smoky-glass",
+    "blurIntensity": "medium",
+    "opacity": 0.88
+  },
+  "quickShare": {
+    "maxSlots": 5
+  },
+  "tools": {
+    "timerDefaultSeconds": 1500
+  }
+}
